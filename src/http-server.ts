@@ -1,7 +1,7 @@
 import { createServer as createHttpServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { isIP } from "node:net";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-import { FRONT_PAGE_CSP, frontPage, publicMcpUrl } from "./front-page.js";
+import { FRONT_PAGE_CSP, assetFor, frontPage, publicMcpUrl } from "./front-page.js";
 import { VERSION } from "./meta.js";
 import { createServer, type ServerDeps } from "./server.js";
 
@@ -132,6 +132,18 @@ export function startHttpServer(deps: Required<Pick<ServerDeps, "source">> & Ser
     }
     if (url.pathname === "/health") {
       sendJson(res, 200, { ok: true, name: "cyprus-open-data-mcp", version: VERSION });
+      return;
+    }
+
+    // fonts and the preview image for the front page: a fixed list of files, cacheable, not rate limited
+    if (url.pathname.startsWith("/assets/")) {
+      const asset = req.method === "GET" || req.method === "HEAD" ? assetFor(url.pathname) : undefined;
+      if (!asset) {
+        sendJson(res, 404, { error: "Not found." });
+        return;
+      }
+      res.writeHead(200, { ...BASE_HEADERS, "content-type": asset.type, "content-length": asset.body.length, "cache-control": "public, max-age=86400", "cross-origin-resource-policy": "same-origin" });
+      res.end(req.method === "HEAD" ? undefined : asset.body);
       return;
     }
 

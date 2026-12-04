@@ -76,8 +76,48 @@ describe("HTTP server guards and front page", () => {
     assert.match(r.body, /CC BY 4\.0/);
     assert.match(r.body, /github\.com\/Nyaopx\/cyprus-open-data-mcp/);
     assert.match(r.body, /lang="el"/);
-    // nothing is loaded from anywhere: no src attributes, stylesheets, fonts or fetches
-    assert.doesNotMatch(r.body, /\ssrc=|<link\b|@import|url\(|fetch\(|XMLHttpRequest/);
+    assert.match(r.body, /Made by <a href="https:\/\/maxiftw\.com"/);
+    assert.match(r.body, /role="tablist"/);
+    // only one numbered list is shown at a time: the other tabs start hidden
+    assert.equal((r.body.match(/<ol\b/g) ?? []).length, 3);
+    assert.equal((r.body.match(/role="tabpanel"[^>]*hidden/g) ?? []).length, 2);
+    // everything the page loads comes from this server's /assets/; no fetches, no imports
+    assert.doesNotMatch(r.body, /@import|fetch\(|XMLHttpRequest|localStorage|sessionStorage|document\.cookie/);
+    const loads = [
+      ...r.body.matchAll(/\s(?:src|srcset)="([^"]+)"/g),
+      ...r.body.matchAll(/url\(([^)]+)\)/g),
+      ...r.body.matchAll(/<link[^>]+href="([^"]+)"/g),
+    ].map((m) => m[1]);
+    assert.ok(loads.length >= 6, loads.join(" "));
+    for (const u of loads) assert.match(u, /^\/assets\/(fonts|img)\/[\w.-]+$/, u);
+    for (const u of new Set(loads)) {
+      const a = await call(port, u);
+      assert.equal(a.status, 200, u);
+      assert.match(String(a.headers["content-type"]), u.endsWith(".woff2") ? /font\/woff2/ : /image\/png/);
+    }
+    assert.equal((await call(port, "/assets/fonts/LICENSE-Inter.txt")).status, 200);
+  });
+
+  it("serves only the listed asset files and does not rate limit them", async () => {
+    assert.equal((await call(port, "/assets/fonts/nope.woff2")).status, 404);
+    assert.equal((await call(port, "/assets/../package.json")).status, 404);
+    assert.equal((await call(port, "/assets/%2e%2e/package.json")).status, 404);
+    assert.equal((await call(port, "/assets/img/panel-map-light.png", { method: "POST" })).status, 404);
+    for (let i = 0; i < 8; i++) {
+      const a = await call(port, "/assets/img/panel-map-light.png", { headers: { "cf-connecting-ip": "192.0.2.90" } });
+      assert.equal(a.status, 200);
+    }
+  });
+
+  it("ships every runtime folder in package.json files", async () => {
+    const { readFileSync, existsSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const root = join(import.meta.dirname ?? ".", "..", "..");
+    const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+    for (const dir of ["dist/src", "panels", "assets"]) {
+      assert.ok(pkg.files.includes(dir), `files is missing ${dir}`);
+      assert.ok(existsSync(join(root, dir)), `${dir} does not exist`);
+    }
   });
 
   it("keeps /health unlimited and rate limits everything else with a clear 429", async () => {

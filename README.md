@@ -71,7 +71,10 @@ npx -y cyprus-open-data-mcp --http 8080 --host 0.0.0.0  # all interfaces; put a 
 
 What the HTTP mode serves:
 
-- **`GET /`:** a small page that explains how to add the server to Claude and ChatGPT, with the URL and a copy button. It loads nothing from anywhere, has no tracking and sets no cookies. The URL it shows is built from the request; set `CYPRUS_OPEN_DATA_PUBLIC_URL` to fix it.
+- **`GET /`:** a one-page guide to adding the server to Claude, ChatGPT or Claude Code, with the URL and a copy button.
+  - **Self-contained:** its fonts (Inter and Bricolage Grotesque, SIL Open Font License, licences in `assets/fonts/`) and preview image are served by the server itself from `/assets/`. It makes no requests to anywhere else, has no tracking, and sets no cookies or storage.
+  - **The URL it shows** is built from the request; set `CYPRUS_OPEN_DATA_PUBLIC_URL` to fix it.
+  - **Screenshots:** `docs/screenshots/front-*.png`.
 - **`/mcp`:** the MCP endpoint.
 - **`/health`:** a status check.
 
@@ -277,6 +280,7 @@ npm install
 npm test                  # build + unit tests with tiny made-up fixtures, no network
 npm run smoke             # opt-in: runs every tool once against the real sources
 npm run panels            # renders every panel in headless Chromium, saves docs/screenshots/
+npm run front             # renders the HTTP front page at 360 to 1280 px, light and dark
 node dist/scripts/call-tool.js query_statistics '{"table":"Price Indices/Consumer Price Index/0410070","filters":{"MONTH":"latest"}}'
 ```
 

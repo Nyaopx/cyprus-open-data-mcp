@@ -32,6 +32,7 @@
   "files": [
     "dist/src",
     "panels",
+    "assets",
     "README.md",
     "LICENSE"
   ],
@@ -45,7 +46,8 @@
     "smoke": "npm run build && node dist/scripts/live-smoke.js",
     "start": "node dist/src/index.js",
     "prepublishOnly": "npm test",
-    "panels": "npm run build && node dist/scripts/render-panels.js"
+    "panels": "npm run build && node dist/scripts/render-panels.js",
+    "front": "npm run build && node dist/scripts/render-front.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
