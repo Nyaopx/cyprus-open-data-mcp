@@ -1,0 +1,114 @@
+import assert from "node:assert/strict";
+import { request, type IncomingHttpHeaders, type Server } from "node:http";
+import type { AddressInfo } from "node:net";
+import { after, before, describe, it } from "node:test";
+import { Catalog } from "../src/catalog.js";
+import { frontPage, publicMcpUrl, safeHost } from "../src/front-page.js";
+import { RateLimiter, clientIp, startHttpServer } from "../src/http-server.js";
+import { FakeSource } from "./helpers.js";
+
+type Res = { status: number; headers: IncomingHttpHeaders; body: string };
+
+function call(port: number, path: string, opts: { method?: string; body?: string; headers?: Record<string, string> } = {}): Promise<Res> {
+  return new Promise((resolve, reject) => {
+    const req = request(
+      { host: "127.0.0.1", port, path, method: opts.method ?? "GET", headers: { accept: "application/json, text/event-stream", "content-type": "application/json", ...opts.headers } },
+      (r) => {
+        const chunks: Buffer[] = [];
+        r.on("data", (c) => chunks.push(c));
+        r.on("end", () => resolve({ status: r.statusCode ?? 0, headers: r.headers, body: Buffer.concat(chunks).toString("utf8") }));
+      },
+    );
+    req.on("error", (e: NodeJS.ErrnoException) => (e.code === "ECONNRESET" || e.code === "EPIPE" ? resolve({ status: -1, headers: {}, body: "" }) : reject(e)));
+    if (opts.body) req.write(opts.body);
+    req.end();
+  });
+}
+
+const INIT = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "0" } } });
+
+describe("rate limiter", () => {
+  it("allows N per sliding minute per key and says when to retry", () => {
+    let now = 1_000_000;
+    const rl = new RateLimiter(3, () => now);
+    assert.equal(rl.take("a"), 0);
+    assert.equal(rl.take("a"), 0);
+    now += 10_000;
+    assert.equal(rl.take("a"), 0);
+    assert.equal(rl.take("a"), 50); // first hit leaves the window in 50 s
+    assert.equal(rl.take("b"), 0); // other clients are not affected
+    now += 50_001;
+    assert.equal(rl.take("a"), 0);
+  });
+
+  it("reads CF-Connecting-IP only from a local or private peer", () => {
+    const fake = (peer: string, cf?: string) => ({ socket: { remoteAddress: peer }, headers: cf ? { "cf-connecting-ip": cf } : {} }) as any;
+    assert.equal(clientIp(fake("127.0.0.1", "203.0.113.7")), "203.0.113.7");
+    assert.equal(clientIp(fake("::ffff:10.0.0.5", "2001:db8::1")), "2001:db8::1");
+    assert.equal(clientIp(fake("198.51.100.20", "203.0.113.7")), "198.51.100.20", "a direct client cannot pick its own IP");
+    assert.equal(clientIp(fake("127.0.0.1", "not-an-ip")), "127.0.0.1");
+  });
+});
+
+describe("HTTP server guards and front page", () => {
+  let server: Server;
+  let port: number;
+  before(async () => {
+    const source = new FakeSource();
+    server = await startHttpServer({ source, catalog: new Catalog(source) }, { port: 0, rateLimitPerMinute: 5, maxBodyBytes: 2048 });
+    port = (server.address() as AddressInfo).port;
+  });
+  after(async () => {
+    await new Promise((r) => server.close(r));
+  });
+
+  it("serves a self-contained front page with no cookies or external loads", async () => {
+    const r = await call(port, "/", { headers: { "cf-connecting-ip": "192.0.2.1" } });
+    assert.equal(r.status, 200);
+    assert.match(String(r.headers["content-type"]), /text\/html/);
+    assert.equal(r.headers["set-cookie"], undefined);
+    assert.match(String(r.headers["content-security-policy"]), /default-src 'none'/);
+    assert.match(r.body, /http:\/\/127\.0\.0\.1:\d+\/mcp/);
+    assert.match(r.body, /Add custom connector/);
+    assert.match(r.body, /Add custom MCP server/);
+    assert.match(r.body, /risk warning/);
+    assert.match(r.body, /No login/);
+    assert.match(r.body, /CC BY 4\.0/);
+    assert.match(r.body, /github\.com\/Nyaopx\/cyprus-open-data-mcp/);
+    assert.match(r.body, /lang="el"/);
+    // nothing is loaded from anywhere: no src attributes, stylesheets, fonts or fetches
+    assert.doesNotMatch(r.body, /\ssrc=|<link\b|@import|url\(|fetch\(|XMLHttpRequest/);
+  });
+
+  it("keeps /health unlimited and rate limits everything else with a clear 429", async () => {
+    const ip = { "cf-connecting-ip": "192.0.2.50" };
+    for (let i = 0; i < 5; i++) assert.equal((await call(port, "/", { headers: ip })).status, 200);
+    const limited = await call(port, "/mcp", { method: "POST", body: INIT, headers: ip });
+    assert.equal(limited.status, 429);
+    assert.ok(Number(limited.headers["retry-after"]) > 0);
+    assert.match(JSON.parse(limited.body).error.message, /5 requests a minute/);
+    assert.equal((await call(port, "/health", { headers: ip })).status, 200);
+    // a different client is still served
+    assert.equal((await call(port, "/", { headers: { "cf-connecting-ip": "192.0.2.51" } })).status, 200);
+  });
+
+  it("rejects oversized and malformed bodies, and still answers MCP", async () => {
+    const big = await call(port, "/mcp", { method: "POST", body: JSON.stringify({ x: "a".repeat(5000) }), headers: { "cf-connecting-ip": "192.0.2.60" } });
+    assert.ok(big.status === 413 || big.status === -1, `got ${big.status}`);
+    const bad = await call(port, "/mcp", { method: "POST", body: "{not json", headers: { "cf-connecting-ip": "192.0.2.61" } });
+    assert.equal(bad.status, 400);
+    assert.equal(JSON.parse(bad.body).error.code, -32700);
+    const ok = await call(port, "/mcp", { method: "POST", body: INIT, headers: { "cf-connecting-ip": "192.0.2.62" } });
+    assert.equal(ok.status, 200);
+    assert.match(ok.body, /cyprus-open-data/);
+  });
+
+  it("builds the shown URL from proxy headers and refuses unsafe hosts", () => {
+    assert.equal(publicMcpUrl({ host: "example.org", "x-forwarded-proto": "https" }), "https://example.org/mcp");
+    assert.equal(publicMcpUrl({ host: "example.org", "cf-visitor": '{"scheme":"https"}' }), "https://example.org/mcp");
+    assert.equal(publicMcpUrl({ host: "localhost:8080" }), "http://localhost:8080/mcp");
+    assert.equal(safeHost('evil.org"><script>'), undefined);
+    assert.equal(publicMcpUrl({ host: '"><script>alert(1)</script>' }), "http://localhost/mcp");
+    assert.doesNotMatch(frontPage('https://x.org/mcp"><b>'), /"><b>/);
+  });
+});

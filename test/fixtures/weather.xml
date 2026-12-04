@@ -1,0 +1,127 @@
+<meteorology>
+  <copyright>Weather Data Copyright The Cyprus Department of Meteorology.</copyright>
+  <stations>
+    <station>
+      <station_code>PAPHOS</station_code>
+      <station_latitude>34.7794</station_latitude>
+      <station_longitude>32.4385</station_longitude>
+    </station>
+    <station>
+      <station_code>LCPH</station_code>
+      <station_latitude>34.7154</station_latitude>
+      <station_longitude>32.4791</station_longitude>
+    </station>
+    <station>
+      <station_code>TROODOS</station_code>
+      <station_latitude>34.937</station_latitude>
+      <station_longitude>32.864</station_longitude>
+    </station>
+  </stations>
+  <observations>
+    <station_code>PAPHOS</station_code>
+    <date_time>2026-12-04 13:10 (Local Time)</date_time>
+    <observation>
+      <observation_name>Air Temperature (1.2m)</observation_name>
+      <observation_value>18.5</observation_value>
+      <observation_unit>Celcius</observation_unit>
+    </observation>
+    <observation>
+      <observation_name>Extreme Day Max. Temp.</observation_name>
+      <observation_value>21.0</observation_value>
+      <observation_unit>Celcius</observation_unit>
+    </observation>
+    <observation>
+      <observation_name>Extreme Day Min. Temp.</observation_name>
+      <observation_value>12.0</observation_value>
+      <observation_unit>Celcius</observation_unit>
+    </observation>
+    <observation>
+      <observation_name>Wind Speed (10m)</observation_name>
+      <observation_value>10.0</observation_value>
+      <observation_unit>Knots</observation_unit>
+    </observation>
+    <observation>
+      <observation_name>Wind Direction (10m)</observation_name>
+      <observation_value>270</observation_value>
+      <observation_unit>Degrees</observation_unit>
+    </observation>
+    <observation>
+      <observation_name>Relative Humidity (1.2m)</observation_name>
+      <observation_value>60</observation_value>
+      <observation_unit>%</observation_unit>
+    </observation>
+    <observation>
+      <observation_name>Accumulated Rainfall (10 min.)</observation_name>
+      <observation_value>0.0</observation_value>
+      <observation_unit>mm</observation_unit>
+    </observation>
+  </observations>
+  <observations>
+    <station_code>LCPH</station_code>
+    <date_time>2026-12-04 13:10 (Local Time)</date_time>
+    <observation>
+      <observation_name>Air Temperature (1.2m)</observation_name>
+      <observation_value>19.0</observation_value>
+      <observation_unit>Celcius</observation_unit>
+    </observation>
+    <observation>
+      <observation_name>Wind Speed (10m) at Runway 29</observation_name>
+      <observation_value>5.0</observation_value>
+      <observation_unit>Knots</observation_unit>
+    </observation>
+    <observation>
+      <observation_name>Wind Direction (10m) at Runway 29</observation_name>
+      <observation_value>180</observation_value>
+      <observation_unit>Degrees</observation_unit>
+    </observation>
+    <observation>
+      <observation_name>Relative Humidity (1.2m)</observation_name>
+      <observation_value>55</observation_value>
+      <observation_unit>%</observation_unit>
+    </observation>
+    <observation>
+      <observation_name>Accumulated Rainfall (10 min.)</observation_name>
+      <observation_value>0.2</observation_value>
+      <observation_unit>mm</observation_unit>
+    </observation>
+    <observation>
+      <observation_name>Atmospheric Pressure (Mean Sea Level)</observation_name>
+      <observation_value>1015.2</observation_value>
+      <observation_unit>hPa</observation_unit>
+    </observation>
+  </observations>
+  <observations>
+    <station_code>TROODOS</station_code>
+    <date_time>2026-12-04 13:10 (Local Time)</date_time>
+    <observation>
+      <observation_name>Air Temperature (1.2m)</observation_name>
+      <observation_value>-1.5</observation_value>
+      <observation_unit>Celcius</observation_unit>
+    </observation>
+    <observation>
+      <observation_name>Wind Speed (2m)</observation_name>
+      <observation_value>3.0</observation_value>
+      <observation_unit>m/s</observation_unit>
+    </observation>
+    <observation>
+      <observation_name>Relative Humidity (1.2m)</observation_name>
+      <observation_value>90</observation_value>
+      <observation_unit>%</observation_unit>
+    </observation>
+    <observation>
+      <observation_name>Snow Depth</observation_name>
+      <observation_value>12</observation_value>
+      <observation_unit>cm</observation_unit>
+    </observation>
+    <observation>
+      <observation_name>Global Radiation</observation_name>
+      <observation_value>250</observation_value>
+      <observation_unit>W/m2</observation_unit>
+    </observation>
+    <observation>
+      <observation_name>Accumulated Rainfall (10 min.)</observation_name>
+      <observation_value>0.0</observation_value>
+      <observation_unit>mm</observation_unit>
+    </observation>
+  </observations>
+</meteorology>

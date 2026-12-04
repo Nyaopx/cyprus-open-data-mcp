@@ -1,0 +1,56 @@
+{
+ "title": "Arrivals of Tourists by Country of Usual Residence, Monthly",
+ "variables": [
+  {
+   "code": "COUNTRY OF USUAL RESIDENCE",
+   "text": "COUNTRY OF USUAL RESIDENCE",
+   "values": [
+    "0",
+    "1",
+    "2"
+   ],
+   "valueTexts": [
+    "TOTAL",
+    "United Kingdom (As of February 2020 the United Kingdom is not included in the E.U. countries)",
+    "Israel"
+   ]
+  },
+  {
+   "code": "MONTH",
+   "text": "MONTH",
+   "values": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "valueTexts": [
+    "2025M01",
+    "2025M02",
+    "2025M03",
+    "2025M04",
+    "2025M05",
+    "2025M06",
+    "2025M07",
+    "2025M08",
+    "2025M09",
+    "2025M10",
+    "2025M11",
+    "2025M12",
+    "2026M01",
+    "2026M02"
+   ],
+   "time": true
+  }
+ ]
+}

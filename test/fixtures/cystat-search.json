@@ -1,0 +1,23 @@
+[
+ {
+  "id": "0410070E.px",
+  "path": "/Price Indices/Consumer Price Index",
+  "title": "Consumer Price Index by Main Categories (Base Year 2025=100), Monthly",
+  "score": 0.8,
+  "published": "2026-12-03T11:49:00"
+ },
+ {
+  "id": "0410010E.px",
+  "path": "/Price Indices/Consumer Price Index/Archive",
+  "title": "Consumer Price Index (Base Year 2015=100) 2016-2025, Monthly",
+  "score": 0.9,
+  "published": "2026-01-08T11:00:00"
+ },
+ {
+  "id": "0420034E.px",
+  "path": "/Price Indices/Harmonised Index of Consumer Prices",
+  "title": "Harmonised Index of Consumer Prices Timeseries (Base Year 2025=100), Monthly",
+  "score": 0.8,
+  "published": "2026-11-18T11:00:00"
+ }
+]

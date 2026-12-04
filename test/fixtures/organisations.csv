@@ -1,0 +1,9 @@
+﻿ORGANISATION_NAME,REGISTRATION_NO,ORGANISATION_TYPE_CODE,ORGANISATION_TYPE,ORGANISATION_SUB_TYPE,NAME_STATUS_CODE,NAME_STATUS,REGISTRATION_DATE,ORGANISATION_STATUS,ORGANISATION_STATUS_DATE,ADDRESS_SEQ_NO
+ALPHA EXAMPLE TRADING LIMITED,1001,C,Εταιρεία,Ιδιωτική,ACR,Τελευταίο Όνομα,15/03/2010,Εγγεγραμμένη,,501
+BETA SAMPLE HOLDINGS LTD,1002,C,Εταιρεία,Ιδιωτική,ACR,Τελευταίο Όνομα,01/02/2005,Διαγραμμένη,20/06/2019,502
+ΔΕΛΤΑ ΠΑΡΑΔΕΙΓΜΑ ΛΙΜΙΤΕΔ,1003,C,Εταιρεία,Δημόσια,ACR,Τελευταίο Όνομα,09/09/1999,Εκούσια Εκκαθάριση από Μετόχους,01/10/2026,503
+ALPHA EXAMPLE CAFE,1001,B,Εμπορική Επωνυμία,,ACR,Τελευταίο Όνομα,05/05/2020,Εγγεγραμμένη,,
+GAMMA OVERSEAS EXAMPLE INC,77,O,Αλλοδαπή Εταιρεία,,ACR,Τελευταίο Όνομα,12/12/2012,Εγγεγραμμένη,,504
+"EPSILON, DEMO  PARTNERS",2001,P,Συνεταιρισμός,Ομόρρυθμος,ACR,Τελευταίο Όνομα,30/11/2026,Εγγεγραμμένη,,
+BROKEN NAME,,,,,,,,,,
+ALPHA EXAMPLE SERVICES LTD,1004,C,Εταιρεία,Ιδιωτική,ACR,Τελευταίο Όνομα,01/01/2021,Στάληκε επιστολή Υπενθύμισης,02/02/2026,

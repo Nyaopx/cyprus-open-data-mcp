@@ -1,0 +1,68 @@
+{
+ "title": "Consumer Price Index by Main Categories (Base Year 2025=100), Monthly",
+ "variables": [
+  {
+   "code": "COICOP18",
+   "text": "COICOP18",
+   "values": [
+    "0",
+    "1",
+    "2"
+   ],
+   "valueTexts": [
+    "General Consumer Price Index",
+    "Food and non-alcoholic beverages",
+    "Clothing and footwear"
+   ]
+  },
+  {
+   "code": "MONTH",
+   "text": "MONTH",
+   "values": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "valueTexts": [
+    "2025M10",
+    "2025M11",
+    "2025M12",
+    "2026M01",
+    "2026M02",
+    "2026M03",
+    "2026M04",
+    "2026M05",
+    "2026M06",
+    "2026M07",
+    "2026M08",
+    "2026M09",
+    "2026M10",
+    "2026M11"
+   ],
+   "time": true
+  },
+  {
+   "code": "INDICATOR",
+   "text": "INDICATOR",
+   "values": [
+    "0",
+    "1"
+   ],
+   "valueTexts": [
+    "Index-Monthly",
+    "% change - same month of previous year"
+   ]
+  }
+ ]
+}

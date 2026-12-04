@@ -1,0 +1,60 @@
+{
+  "name": "cyprus-open-data-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that gives AI agents official Cyprus data: company register, public contracts, Land Registry, CYSTAT statistics, live weather and the data.gov.cy catalogue.",
+  "keywords": [
+    "company-register",
+    "cyprus",
+    "cystat",
+    "data.gov.cy",
+    "mcp",
+    "model-context-protocol",
+    "open-data",
+    "public-procurement",
+    "statistics",
+    "weather"
+  ],
+  "homepage": "https://github.com/Nyaopx/cyprus-open-data-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nyaopx/cyprus-open-data-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Nyaopx/cyprus-open-data-mcp/issues"
+  },
+  "author": "Nyaopx",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "cyprus-open-data-mcp": "dist/src/index.js"
+  },
+  "main": "dist/src/index.js",
+  "files": [
+    "dist/src",
+    "panels",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.panels.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/test/units.test.js dist/test/tools.test.js dist/test/round2.test.js dist/test/panels.test.js dist/test/http.test.js",
+    "smoke": "npm run build && node dist/scripts/live-smoke.js",
+    "start": "node dist/src/index.js",
+    "prepublishOnly": "npm test",
+    "panels": "npm run build && node dist/scripts/render-panels.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "read-excel-file": "^9.3.20",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "playwright-core": "^1.65.2",
+    "typescript": "^7.0.2"
+  }
+}

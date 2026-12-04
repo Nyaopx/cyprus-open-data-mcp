@@ -1,0 +1,802 @@
+{
+ "dcat:Catalog": {
+  "dct:title": "fixture",
+  "dcat:dataset": [
+   {
+    "dcat:Dataset": {
+     "dct:title": "Μητρώο Εγγεγραμμένων Εταιρειών, Εμπορικών Επωνυμιών και Συνεταιρισμών στην Κύπρο",
+     "dct:description": "Μητρώο Εγγεγραμμένων Εταιρειών, Εμπορικών Επωνυμιών και Συνεταιρισμών στην Κύπρο",
+     "dct:identifier": "340dbc18-9d24-4156-857a-607617412b83",
+     "dct:issued": {
+      "#": "2018-01-01T00:00:00+02:00"
+     },
+     "dct:modified": {
+      "#": "2026-12-02T10:00:00+02:00"
+     },
+     "dct:accrualPeriodicity": {
+      "dct:Frequency": {
+       "rdf:value": "R/P1M"
+      }
+     },
+     "dct:language": [
+      {
+       "dct:LinguisticSystem": {
+        "rdf:language": "el"
+       }
+      }
+     ],
+     "dct:publisher": [
+      {
+       "foaf:Agent": {
+        "foaf:name": "Τμήμα Εφόρου Εταιρειών και Διανοητικής Ιδιοκτησίας"
+       }
+      }
+     ],
+     "dcat:theme": [
+      {
+       "skos:Concept": {
+        "skos:prefLabel": "Οικονομία"
+       }
+      }
+     ],
+     "dcat:Distribution": [
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/31d675a2-4335-40ba-b63c-d830d6b5c55d"
+      },
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/b48bf3b6-51f2-4368-8eaa-63d61836aaa9"
+      },
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/a1deb65d-102b-4e8e-9b9c-5b357d719477"
+      }
+     ]
+    }
+   },
+   {
+    "dcat:Dataset": {
+     "dct:title": "Στατιστικά Πωλήσεων - Μεταβιβάσεων Ακινήτων",
+     "dct:description": "Στατιστικά Πωλήσεων - Μεταβιβάσεων Ακινήτων",
+     "dct:identifier": "60b3041d-66ff-4b70-ab95-30368edb48c9",
+     "dct:issued": {
+      "#": "2018-01-01T00:00:00+02:00"
+     },
+     "dct:modified": {
+      "#": "2026-10-12T10:00:00+03:00"
+     },
+     "dct:accrualPeriodicity": {
+      "dct:Frequency": {
+       "rdf:value": "R/P3M"
+      }
+     },
+     "dct:language": [
+      {
+       "dct:LinguisticSystem": {
+        "rdf:language": "el"
+       }
+      }
+     ],
+     "dct:publisher": [
+      {
+       "foaf:Agent": {
+        "foaf:name": "Τμήμα Κτηματολογίου και Χωρομετρίας"
+       }
+      }
+     ],
+     "dcat:theme": [
+      {
+       "skos:Concept": {
+        "skos:prefLabel": "Οικονομία"
+       }
+      }
+     ],
+     "dcat:Distribution": [
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/aaaa0001-0000-0000-0000-000000000001"
+      },
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/aaaa0001-0000-0000-0000-000000000002"
+      },
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/aaaa0001-0000-0000-0000-000000000003"
+      }
+     ]
+    }
+   },
+   {
+    "dcat:Dataset": {
+     "dct:title": "Κατάλογος Δημοσίων Συμβάσεων που Κατακυρώθηκαν",
+     "dct:description": "Κατάλογος Δημοσίων Συμβάσεων που Κατακυρώθηκαν",
+     "dct:identifier": "ea6208d5-3180-4c00-8f89-34e585e1408d",
+     "dct:issued": {
+      "#": "2018-01-01T00:00:00+02:00"
+     },
+     "dct:modified": {
+      "#": "2026-12-01T10:00:00+02:00"
+     },
+     "dct:accrualPeriodicity": {
+      "dct:Frequency": {
+       "rdf:value": "R/P1M"
+      }
+     },
+     "dct:language": [
+      {
+       "dct:LinguisticSystem": {
+        "rdf:language": "el"
+       }
+      }
+     ],
+     "dct:publisher": [
+      {
+       "foaf:Agent": {
+        "foaf:name": "Γενικό Λογιστήριο"
+       }
+      }
+     ],
+     "dcat:theme": [
+      {
+       "skos:Concept": {
+        "skos:prefLabel": "Οικονομία"
+       }
+      }
+     ],
+     "dcat:Distribution": [
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/bbbb0001-0000-0000-0000-000000000001"
+      },
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/bbbb0001-0000-0000-0000-000000000002"
+      }
+     ]
+    }
+   },
+   {
+    "dcat:Dataset": {
+     "dct:title": "Αφίξεις Τουριστών, Μηνιαία",
+     "dct:description": "Αφίξεις Τουριστών, Μηνιαία",
+     "dct:identifier": "cccc0000-0000-0000-0000-000000000001",
+     "dct:issued": {
+      "#": "2018-01-01T00:00:00+02:00"
+     },
+     "dct:modified": {
+      "#": "2026-11-17T08:00:00+02:00"
+     },
+     "dct:accrualPeriodicity": {
+      "dct:Frequency": {
+       "rdf:value": "R/PT1S"
+      }
+     },
+     "dct:language": [
+      {
+       "dct:LinguisticSystem": {
+        "rdf:language": "el"
+       }
+      }
+     ],
+     "dct:publisher": [
+      {
+       "foaf:Agent": {
+        "foaf:name": "Στατιστική Υπηρεσία"
+       }
+      }
+     ],
+     "dcat:theme": [
+      {
+       "skos:Concept": {
+        "skos:prefLabel": "Οικονομία"
+       }
+      }
+     ],
+     "dcat:Distribution": [
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/cccc0001-0000-0000-0000-000000000001"
+      }
+     ]
+    }
+   },
+   {
+    "dcat:Dataset": {
+     "dct:title": "Δείγμα Επισκεπτών Πάρκων",
+     "dct:description": "Δείγμα Επισκεπτών Πάρκων",
+     "dct:identifier": "dddd0000-0000-0000-0000-000000000001",
+     "dct:issued": {
+      "#": "2018-01-01T00:00:00+02:00"
+     },
+     "dct:modified": {
+      "#": "2025-05-05T08:00:00+03:00"
+     },
+     "dct:accrualPeriodicity": {
+      "dct:Frequency": {
+       "rdf:value": "R/P1Y"
+      }
+     },
+     "dct:language": [
+      {
+       "dct:LinguisticSystem": {
+        "rdf:language": "el"
+       }
+      }
+     ],
+     "dct:publisher": [
+      {
+       "foaf:Agent": {
+        "foaf:name": "Δήμος Παραδείγματος"
+       }
+      }
+     ],
+     "dcat:theme": [
+      {
+       "skos:Concept": {
+        "skos:prefLabel": "Οικονομία"
+       }
+      }
+     ],
+     "dcat:Distribution": [
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/dddd0001-0000-0000-0000-000000000001"
+      },
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/dddd0001-0000-0000-0000-000000000002"
+      },
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/dddd0001-0000-0000-0000-000000000003"
+      },
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/dddd0001-0000-0000-0000-000000000004"
+      }
+     ],
+     "dcat:keyword": [
+      "parks",
+      "πάρκα"
+     ]
+    }
+   },
+   {
+    "dcat:Dataset": {
+     "dct:title": "Monthly water inflow to dams",
+     "dct:description": "Monthly water inflow to dams",
+     "dct:identifier": "eeee0000-0000-0000-0000-000000000001",
+     "dct:issued": {
+      "#": "2018-01-01T00:00:00+02:00"
+     },
+     "dct:modified": {
+      "#": "2023-01-01T08:00:00+02:00"
+     },
+     "dct:accrualPeriodicity": {
+      "dct:Frequency": {
+       "rdf:value": "R/P1M"
+      }
+     },
+     "dct:language": [
+      {
+       "dct:LinguisticSystem": {
+        "rdf:language": "el"
+       }
+      }
+     ],
+     "dct:publisher": [
+      {
+       "foaf:Agent": {
+        "foaf:name": "Τμήμα Αναπτύξεως Υδάτων"
+       }
+      }
+     ],
+     "dcat:theme": [
+      {
+       "skos:Concept": {
+        "skos:prefLabel": "Οικονομία"
+       }
+      }
+     ],
+     "dcat:Distribution": [
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/eeee0001-0000-0000-0000-000000000001"
+      }
+     ]
+    }
+   },
+   {
+    "dcat:Dataset": {
+     "dct:title": "Πωλήσεις Ακινήτων σε Αλλοδαπούς (πολίτες Ε.Ε. και πολίτες τρίτων χωρών)",
+     "dct:description": "Πωλήσεις Ακινήτων σε Αλλοδαπούς (πολίτες Ε.Ε. και πολίτες τρίτων χωρών)",
+     "dct:identifier": "a3705724-fac9-44ed-8ce4-b6a7fbd53ee3",
+     "dct:issued": {
+      "#": "2018-01-01T00:00:00+02:00"
+     },
+     "dct:modified": {
+      "#": "2026-10-12T10:00:00+03:00"
+     },
+     "dct:language": [
+      {
+       "dct:LinguisticSystem": {
+        "rdf:language": "el"
+       }
+      }
+     ],
+     "dct:publisher": [
+      {
+       "foaf:Agent": {
+        "foaf:name": "Τμήμα Κτηματολογίου και Χωρομετρίας"
+       }
+      }
+     ],
+     "dcat:theme": [],
+     "dcat:Distribution": [
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/ffff0001-0000-0000-0000-000000000001"
+      },
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/ffff0001-0000-0000-0000-000000000002"
+      },
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/ffff0001-0000-0000-0000-000000000003"
+      }
+     ]
+    }
+   },
+   {
+    "dcat:Dataset": {
+     "dct:title": "Στατιστικά Υποθηκών Ακινήτων",
+     "dct:description": "Στατιστικά Υποθηκών Ακινήτων",
+     "dct:identifier": "26c81c93-8de9-49c5-80ad-552e5744c69d",
+     "dct:issued": {
+      "#": "2018-01-01T00:00:00+02:00"
+     },
+     "dct:modified": {
+      "#": "2026-10-12T10:00:00+03:00"
+     },
+     "dct:language": [
+      {
+       "dct:LinguisticSystem": {
+        "rdf:language": "el"
+       }
+      }
+     ],
+     "dct:publisher": [
+      {
+       "foaf:Agent": {
+        "foaf:name": "Τμήμα Κτηματολογίου και Χωρομετρίας"
+       }
+      }
+     ],
+     "dcat:theme": [],
+     "dcat:Distribution": [
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/ffff0002-0000-0000-0000-000000000001"
+      },
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/ffff0002-0000-0000-0000-000000000002"
+      }
+     ]
+    }
+   },
+   {
+    "dcat:Dataset": {
+     "dct:title": "Δείκτης Τιμών Καταναλωτή κατά Κύριες Κατηγορίες (Έτος Βάσης 2025=100), Μηνιαία",
+     "dct:description": "Δείκτης Τιμών Καταναλωτή κατά Κύριες Κατηγορίες (Έτος Βάσης 2025=100), Μηνιαία",
+     "dct:identifier": "eac58c16-1e4c-4524-9800-aife0410070G",
+     "dct:issued": {
+      "#": "2018-01-01T00:00:00+02:00"
+     },
+     "dct:modified": {
+      "#": "2026-12-03T08:00:00+02:00"
+     },
+     "dct:language": [
+      {
+       "dct:LinguisticSystem": {
+        "rdf:language": "el"
+       }
+      }
+     ],
+     "dct:publisher": [
+      {
+       "foaf:Agent": {
+        "foaf:name": "Στατιστική Υπηρεσία"
+       }
+      }
+     ],
+     "dcat:theme": [],
+     "dcat:Distribution": [
+      {
+       "@rdf:resource": "https://data.gov.cy/el/resource/i/ffff0003-0000-0000-0000-000000000001"
+      }
+     ],
+     "@rdf:about": "https://cystatdb23px.cystat.gov.cy/pxweb/el/8.CYSTAT-DB/8.CYSTAT-DB__Price%20Indices__Consumer%20Price%20Index/0410070G.px/"
+    }
+   }
+  ]
+ },
+ "dcat:Distribution": [
+  {
+   "dct:title": "Κατάλογος Διευθύνσεων Εγγεγραμμένου Γραφείου",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "csv"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/31d675a2-4335-40ba-b63c-d830d6b5c55d"
+   },
+   "dcat:byteSize": {
+    "#": 1234
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/registered_office_105.csv"
+   }
+  },
+  {
+   "dct:title": "Κατάλογος Οργανισμών",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "csv"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/b48bf3b6-51f2-4368-8eaa-63d61836aaa9"
+   },
+   "dcat:byteSize": {
+    "#": 1234
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/organisations_104.csv"
+   }
+  },
+  {
+   "dct:title": "Κατάλογος Αξιωματούχων",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "csv"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/a1deb65d-102b-4e8e-9b9c-5b357d719477"
+   },
+   "dcat:byteSize": {
+    "#": 1234
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/organisation_officials_90.csv"
+   }
+  },
+  {
+   "dct:title": "Πωλήσεις-Μεταβιβάσεις Ακινήτων 2025 (csv)",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "csv"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/aaaa0001-0000-0000-0000-000000000001"
+   },
+   "dcat:byteSize": {
+    "#": 1234
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/sales2025.csv"
+   }
+  },
+  {
+   "dct:title": "Πωλήσεις-Μεταβιβάσεις Ακινήτων 2025 (xlsx)",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "xlsx"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/aaaa0001-0000-0000-0000-000000000002"
+   },
+   "dcat:byteSize": {
+    "#": 1234
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/sales2025.xlsx"
+   }
+  },
+  {
+   "dct:title": "Πωλήσεις-Μεταβιβάσεις Ακινήτων 2026 (csv)",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "csv"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/aaaa0001-0000-0000-0000-000000000003"
+   },
+   "dcat:byteSize": {
+    "#": 1234
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/sales2026.csv"
+   }
+  },
+  {
+   "dct:title": "Δημόσιες Συμβάσεις που Κατακυρώθηκαν 2025",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "csv"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/bbbb0001-0000-0000-0000-000000000001"
+   },
+   "dcat:byteSize": {
+    "#": 1234
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/contracts2025.csv"
+   }
+  },
+  {
+   "dct:title": "Δημόσιες Συμβάσεις που Κατακυρώθηκαν 2026",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "csv"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/bbbb0001-0000-0000-0000-000000000002"
+   },
+   "dcat:byteSize": {
+    "#": 1234
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/contracts2026.csv"
+   }
+  },
+  {
+   "dct:title": "Αφίξεις Τουριστών, Μηνιαία",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "api"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/cccc0001-0000-0000-0000-000000000001"
+   },
+   "dcat:byteSize": {
+    "#": 1234
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "dct:title": "Επισκέπτες (csv)",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "csv"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/dddd0001-0000-0000-0000-000000000001"
+   },
+   "dcat:byteSize": {
+    "#": 1234
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/sample.csv"
+   }
+  },
+  {
+   "dct:title": "Επισκέπτες (json)",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "json"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/dddd0001-0000-0000-0000-000000000002"
+   },
+   "dcat:byteSize": {
+    "#": 1234
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/sample.json"
+   }
+  },
+  {
+   "dct:title": "Επισκέπτες (xlsx)",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "xlsx"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/dddd0001-0000-0000-0000-000000000003"
+   },
+   "dcat:byteSize": {
+    "#": 1234
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/sample.xlsx"
+   }
+  },
+  {
+   "dct:title": "Χάρτης (wms)",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "wms"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/dddd0001-0000-0000-0000-000000000004"
+   },
+   "dcat:byteSize": {
+    "#": 1234
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "dct:title": "Inflow (pdf)",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "pdf"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/eeee0001-0000-0000-0000-000000000001"
+   },
+   "dcat:byteSize": {
+    "#": 1234
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/inflow.pdf"
+   }
+  },
+  {
+   "dct:title": "Πωλήσεις Ακινήτων σε Αλλοδαπούς 2025 (csv)",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "csv"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/ffff0001-0000-0000-0000-000000000001"
+   },
+   "dcat:byteSize": {
+    "#": 999
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/foreign2025.csv"
+   }
+  },
+  {
+   "dct:title": "Πωλήσεις Ακινήτων σε Αλλοδαπούς 2026 (csv)",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "csv"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/ffff0001-0000-0000-0000-000000000002"
+   },
+   "dcat:byteSize": {
+    "#": 999
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/foreign2026.csv"
+   }
+  },
+  {
+   "dct:title": "Πωλήσεις Ακινήτων σε Αλλοδαπούς (όλα τα έτη) (csv)",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "csv"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/ffff0001-0000-0000-0000-000000000003"
+   },
+   "dcat:byteSize": {
+    "#": 999
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/foreign-all.csv"
+   }
+  },
+  {
+   "dct:title": "Στατιστικά Υποθηκών Ακινήτων 2025 (csv)",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "csv"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/ffff0002-0000-0000-0000-000000000001"
+   },
+   "dcat:byteSize": {
+    "#": 999
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/mortgages2025.csv"
+   }
+  },
+  {
+   "dct:title": "Στατιστικά Υποθηκών Ακινήτων 2026 (csv)",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "csv"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/ffff0002-0000-0000-0000-000000000002"
+   },
+   "dcat:byteSize": {
+    "#": 999
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "dcat:downloadURL": {
+    "@rdf:resource": "https://data.gov.cy/sites/default/files/mortgages2026.csv"
+   }
+  },
+  {
+   "dct:title": "Δείκτης Τιμών Καταναλωτή",
+   "dct:format": {
+    "dct:MediaTypeOrExtent": {
+     "rdf:value": "api"
+    }
+   },
+   "dcat:accessURL": {
+    "@rdf:resource": "https://data.gov.cy/index.php/en/resource/i/ffff0003-0000-0000-0000-000000000001"
+   },
+   "dcat:byteSize": {
+    "#": 999
+   },
+   "dct:license": {
+    "@rdf:resource": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  }
+ ],
+ "foaf:Agent": {}
+}

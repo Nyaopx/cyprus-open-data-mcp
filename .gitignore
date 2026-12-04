@@ -1,0 +1,27 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.tgz
+
+# secrets and local settings: never commit
+.env
+.env.*
+*.pem
+*.key
+.claude/
+.vscode/
+.idea/
+.DS_Store
+
+# never commit downloaded data or caches
+.cache/
+cache/
+data/
+*.csv
+*.xlsx
+*.xls
+*.kmz
+*.zip
+!test/fixtures/**/*.csv
+!test/fixtures/**/*.xlsx
