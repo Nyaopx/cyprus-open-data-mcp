@@ -78,6 +78,9 @@ describe("HTTP server guards and front page", () => {
     assert.match(r.body, /lang="el"/);
     assert.match(r.body, /Made by <a href="https:\/\/maxiftw\.com"/);
     assert.match(r.body, /role="tablist"/);
+    // the hero map names real towns, not topics
+    const labels = [...r.body.matchAll(/<text [^>]*>([^<]+)<\/text>/g)].map((m) => m[1]);
+    assert.deepEqual(labels, ["Nicosia", "Limassol", "Larnaca", "Paphos", "Ayia Napa"]);
     // only one numbered list is shown at a time: the other tabs start hidden
     assert.equal((r.body.match(/<ol\b/g) ?? []).length, 3);
     assert.equal((r.body.match(/role="tabpanel"[^>]*hidden/g) ?? []).length, 2);

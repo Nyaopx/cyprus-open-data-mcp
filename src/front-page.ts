@@ -67,35 +67,39 @@ export function assetFor(pathname: string): { body: Buffer; type: string } | und
 
 /* ---------- the Cyprus line drawing ---------- */
 
+/** Five towns at their real positions (WGS84), with a label placement that keeps text off the coastline. */
+const TOWNS: { name: string; lat: number; lon: number; dx: number; dy: number; anchor: "start" | "middle" | "end" }[] = [
+  { name: "Nicosia", lat: 35.1725, lon: 33.365, dx: 12, dy: 5, anchor: "start" },
+  { name: "Limassol", lat: 34.6786, lon: 33.0413, dx: 16, dy: 22, anchor: "start" },
+  { name: "Larnaca", lat: 34.9182, lon: 33.6201, dx: 16, dy: 28, anchor: "start" },
+  { name: "Paphos", lat: 34.7754, lon: 32.4245, dx: -4, dy: 44, anchor: "middle" },
+  { name: "Ayia Napa", lat: 34.9823, lon: 34.0001, dx: 10, dy: 26, anchor: "start" },
+];
+
 let mapSvg: string | undefined;
 function cyprusSvg(): string {
   if (mapSvg) return mapSvg;
   let paths = "";
   let w = 600;
   let h = 359;
+  // same equirectangular projection the outline generator used (scripts/build-district-map.py)
+  let proj = { k: 0.8191520443, minx: 26.4335699314, maxy: 35.7087057926, scale: 313.4369138771 };
   try {
     const src = readFileSync(join(ROOT, "panels", "district-shapes.js"), "utf8");
     w = Number(/MAP_WIDTH = (\d+)/.exec(src)?.[1] ?? w);
     h = Number(/MAP_HEIGHT = (\d+)/.exec(src)?.[1] ?? h);
+    const pm = /MAP_PROJECTION = \{ k: ([\d.]+), minx: ([\d.]+), maxy: ([\d.]+), scale: ([\d.]+) \}/.exec(src);
+    if (pm) proj = { k: Number(pm[1]), minx: Number(pm[2]), maxy: Number(pm[3]), scale: Number(pm[4]) };
     paths = [...src.matchAll(/d: "([^"]+)"/g)].map((m) => `<path d="${m[1]}"/>`).join("");
   } catch {
     // outline missing: the page still works without the drawing
   }
-  // points sit near the district towns; labels name what the data covers
-  const points: [number, number, string, "start" | "end"][] = [
-    [214, 172, "Companies", "start"],
-    [180, 300, "Property", "end"],
-    [318, 236, "Statistics", "start"],
-    [70, 232, "Weather", "start"],
-    [470, 160, "Contracts", "start"],
-  ];
-  const dots = points
-    .map(
-      ([x, y, label, anchor], i) =>
-        `<g class="pt" style="--d:${i * 0.7}s"><circle class="halo" cx="${x}" cy="${y}" r="16"/><circle class="dot" cx="${x}" cy="${y}" r="5"/><text x="${anchor === "start" ? x + 12 : x - 12}" y="${y + 5}" text-anchor="${anchor}">${label}</text></g>`,
-    )
-    .join("");
-  mapSvg = `<svg class="cyprus" viewBox="-10 -10 ${w + 20} ${h + 20}" role="img" aria-label="Line drawing of Cyprus with its six districts"><g class="outline">${paths}</g>${dots}</svg>`;
+  const dots = TOWNS.map((t, i) => {
+    const x = Math.round((t.lon * proj.k - proj.minx) * proj.scale * 10) / 10;
+    const y = Math.round((proj.maxy - t.lat) * proj.scale * 10) / 10;
+    return `<g class="pt" style="--d:${(i * 0.7).toFixed(1)}s"><circle class="halo" cx="${x}" cy="${y}" r="16"/><circle class="dot" cx="${x}" cy="${y}" r="5"/><text x="${x + t.dx}" y="${y + t.dy}" text-anchor="${t.anchor}">${t.name}</text></g>`;
+  }).join("");
+  mapSvg = `<svg class="cyprus" viewBox="-10 -10 ${w + 20} ${h + 20}" role="img" aria-label="Line drawing of Cyprus with its six districts and the towns of Nicosia, Limassol, Larnaca, Paphos and Ayia Napa"><g class="outline">${paths}</g>${dots}</svg>`;
   return mapSvg;
 }
 
@@ -146,7 +150,7 @@ p { margin: 0 0 12px; }
 .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 0 3px color-mix(in srgb, var(--neon) 35%, transparent); }
 
 /* top bar */
-.top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; gap: 12px; }
+.top { display: flex; justify-content: space-between; align-items: center; padding-block: 18px; gap: 12px; }
 .brand { font-family: var(--display); font-weight: 750; font-size: 1.05rem; letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
 .brand b { display: inline-block; width: 12px; height: 12px; border-radius: 4px; background: var(--neon); }
 .top a.gh { font-size: 0.9rem; font-weight: 600; text-decoration: none; display: inline-flex; gap: 4px; align-items: center; }

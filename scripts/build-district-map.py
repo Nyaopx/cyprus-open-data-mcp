@@ -110,6 +110,8 @@ def main(path):
     print("// Simplified for display only; not for measurement.")
     print(f"const MAP_WIDTH = {W};")
     print(f"const MAP_HEIGHT = {H};")
+    print("/** Projection used for the outlines: x = (lon * k - minx) * scale, y = (maxy - lat) * scale. */")
+    print(f"const MAP_PROJECTION = {{ k: {k:.10f}, minx: {minx:.10f}, maxy: {maxy:.10f}, scale: {scale:.10f} }};")
     print("/** @type {{ en: string, el: string, d: string, cx: number, cy: number }[]} */")
     print("const DISTRICT_SHAPES = [")
     for en, el, d, cx, cy in sorted(out):
