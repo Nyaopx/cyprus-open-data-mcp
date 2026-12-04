@@ -80,6 +80,32 @@ async function main() {
         await page.close();
       }
     }
+    // the page a browser gets at the connector address
+    for (const scheme of ["light", "dark"] as const) {
+      for (const width of [390, 1280]) {
+        const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: scheme });
+        const tag = `connector ${scheme} ${width}`;
+        page.on("console", (m) => {
+          if (m.type() === "error") problems.push(`${tag}: console error ${m.text()}`);
+        });
+        page.on("pageerror", (e) => problems.push(`${tag}: ${e.message}`));
+        page.on("request", (r) => {
+          if (!r.url().startsWith(origin) && !r.url().startsWith("data:")) problems.push(`${tag}: external request ${r.url()}`);
+        });
+        const res = await page.goto(origin + "/mcp", { waitUntil: "networkidle" });
+        if (res?.status() !== 200) problems.push(`${tag}: status ${res?.status()}`);
+        await page.evaluate(() => document.fonts.ready);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        if (overflow > 0) problems.push(`${tag}: horizontal scroll of ${overflow}px`);
+        // checked from outside the page: the page's own CSP blocks fetch, as intended
+        const icon = (await page.request.get(origin + "/favicon.ico")).status();
+        if (icon !== 200) problems.push(`${tag}: favicon ${icon}`);
+        const file = join(OUT, `connector-${scheme}-${width}.png`);
+        await page.screenshot({ path: file, fullPage: true });
+        console.log(`saved ${file}`);
+        await page.close();
+      }
+    }
     // the tab switch shows one list at a time
     const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
     await page.goto(origin + "/");

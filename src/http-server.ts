@@ -1,7 +1,7 @@
 import { createServer as createHttpServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { isIP } from "node:net";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-import { FRONT_PAGE_CSP, assetFor, frontPage, publicMcpUrl } from "./front-page.js";
+import { FRONT_PAGE_CSP, assetFor, connectorPage, frontPage, isRootAsset, publicMcpUrl } from "./front-page.js";
 import { VERSION } from "./meta.js";
 import { createServer, type ServerDeps } from "./server.js";
 
@@ -66,6 +66,12 @@ export class RateLimiter {
     }
     return 0;
   }
+}
+
+/** Browsers and link previews; not an MCP client, which asks for application/json or text/event-stream. */
+export function wantsHtmlPage(accept: string | undefined): boolean {
+  const a = (accept ?? "").toLowerCase();
+  return !a.includes("text/event-stream") && !a.includes("application/json");
 }
 
 class BodyTooLarge extends Error {}
@@ -136,7 +142,7 @@ export function startHttpServer(deps: Required<Pick<ServerDeps, "source">> & Ser
     }
 
     // fonts and the preview image for the front page: a fixed list of files, cacheable, not rate limited
-    if (url.pathname.startsWith("/assets/")) {
+    if (url.pathname.startsWith("/assets/") || isRootAsset(url.pathname)) {
       const asset = req.method === "GET" || req.method === "HEAD" ? assetFor(url.pathname) : undefined;
       if (!asset) {
         sendJson(res, 404, { error: "Not found." });
@@ -171,6 +177,20 @@ export function startHttpServer(deps: Required<Pick<ServerDeps, "source">> & Ser
     }
     if (url.pathname !== "/mcp") {
       sendJson(res, 404, { error: "Not found. The MCP endpoint is /mcp; see / for how to add it." });
+      return;
+    }
+    // a person opening the connector address in a browser or a chat link preview gets a short
+    // explanation; MCP clients (POST, or GET asking for JSON or an event stream) are unaffected
+    if ((req.method === "GET" || req.method === "HEAD") && wantsHtmlPage(req.headers.accept)) {
+      res.writeHead(200, {
+        ...BASE_HEADERS,
+        "content-type": "text/html; charset=utf-8",
+        "content-security-policy": FRONT_PAGE_CSP,
+        "x-frame-options": "DENY",
+        "cache-control": "public, max-age=300",
+        vary: "Accept",
+      });
+      res.end(req.method === "HEAD" ? undefined : connectorPage(publicMcpUrl(req.headers)));
       return;
     }
     if (req.method !== "POST") {

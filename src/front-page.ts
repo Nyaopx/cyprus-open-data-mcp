@@ -40,8 +40,19 @@ export const FRONT_PAGE_CSP =
 const ASSET_TYPES: Record<string, string> = {
   ".woff2": "font/woff2",
   ".png": "image/png",
+  ".ico": "image/x-icon",
   ".txt": "text/plain; charset=utf-8",
 };
+
+/** Well-known root paths browsers and link previews ask for, served from the same fixed list. */
+const ROOT_ALIASES: Record<string, string> = {
+  "/favicon.ico": "/assets/img/favicon.ico",
+  "/apple-touch-icon.png": "/assets/img/apple-touch-icon.png",
+  "/apple-touch-icon-precomposed.png": "/assets/img/apple-touch-icon.png",
+};
+export function isRootAsset(pathname: string): boolean {
+  return pathname in ROOT_ALIASES;
+}
 
 /** Files under assets/ that may be served, by URL path. Built once; nothing else is reachable. */
 let assetIndex: Map<string, { file: string; type: string }> | undefined;
@@ -61,7 +72,7 @@ export function assetFor(pathname: string): { body: Buffer; type: string } | und
       }
     }
   }
-  const a = assetIndex.get(pathname);
+  const a = assetIndex.get(ROOT_ALIASES[pathname] ?? pathname);
   return a ? { body: readFileSync(a.file), type: a.type } : undefined;
 }
 
@@ -289,6 +300,8 @@ export function frontPage(mcpUrl: string): string {
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Add official Cyprus public data to Claude or ChatGPT: companies, public contracts, property, statistics and live weather. No login, read-only.">
 <title>Cyprus Open Data for Claude and ChatGPT</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>${CSS}</style>
@@ -420,6 +433,68 @@ export function frontPage(mcpUrl: string): string {
   </div>
 </footer>
 
+<script>${SCRIPT}</script>
+</body>
+</html>`;
+}
+
+/**
+ * What a browser sees at /mcp: people open the connector address from a chat
+ * message and should learn what it is, not see a JSON error.
+ */
+export function connectorPage(mcpUrl: string): string {
+  const url = esc(mcpUrl);
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="description" content="The connector address for adding Cyprus Open Data to Claude or ChatGPT.">
+<title>Connector address · Cyprus Open Data</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>${CSS}
+.connector { padding: 28px 0 64px; }
+.connector h1 { font-size: clamp(2.2rem, 8.5vw, 4rem); margin: 18px 0 14px; max-width: 16ch; }
+.connector h1 .l2 { text-decoration-line: underline; text-decoration-color: var(--neon); text-decoration-thickness: 0.14em; text-underline-offset: 0.1em; text-decoration-skip-ink: none; }
+.connector .lead { font-size: clamp(1.05rem, 2.6vw, 1.2rem); color: var(--ink-2); max-width: 44ch; }
+.connector .card { margin-top: 26px; max-width: 760px; }
+.connector .actions { margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap top">
+  <a class="brand" href="/"><b aria-hidden="true"></b>Cyprus Open Data</a>
+  <a class="gh" href="${REPO_URL}" rel="noreferrer">GitHub ${OUT}</a>
+</div>
+<main class="hero connector">
+  <div class="wrap">
+    <span class="eyebrow"><i aria-hidden="true"></i>Connector address</span>
+    <h1 class="display">This address is for <span class="l2">Claude and ChatGPT</span>, not a web page.</h1>
+    <p class="lead">Nothing is broken. Copy the address below and paste it into Claude or ChatGPT as a custom connector. Your AI assistant then reads official Cyprus data through it.</p>
+    <div class="card">
+      <h2>Copy the address</h2>
+      <div class="url"><code id="mcp-url">${url}</code><button type="button" class="copy" id="copy" aria-label="Copy the connector address">Copy</button></div>
+      <p class="status" id="copied" aria-live="polite"></p>
+      <p class="muted">Claude: Settings, Connectors, Add custom connector. ChatGPT: Settings, Apps, Add custom MCP server. No login, no password, no payment.</p>
+      <div class="actions">
+        <a class="btn" href="/#add">See how to add it <span class="c">${ARROW}</span></a>
+        <a class="see" href="/">About this service</a>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap row">
+    <span>Made by <a href="${MAKER_URL}" rel="noreferrer">Max (MaxiFTW)</a> · Open source, MIT: <a href="${REPO_URL}" rel="noreferrer">GitHub</a></span>
+    <span lang="el">Αυτή η διεύθυνση είναι για το Claude και το ChatGPT, όχι ιστοσελίδα.</span>
+  </div>
+</footer>
 <script>${SCRIPT}</script>
 </body>
 </html>`;

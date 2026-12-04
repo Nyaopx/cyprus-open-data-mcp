@@ -76,6 +76,9 @@ What the HTTP mode serves:
   - **The URL it shows** is built from the request; set `CYPRUS_OPEN_DATA_PUBLIC_URL` to fix it.
   - **Screenshots:** `docs/screenshots/front-*.png`.
 - **`/mcp`:** the MCP endpoint.
+  - **MCP clients** (POST, or GET asking for `application/json` or `text/event-stream`) are answered as MCP.
+  - **Browsers and chat link previews:** someone who opens the address gets a short page that explains it is a connector address, with a Copy button and a link to the how-to.
+- **`/favicon.ico` and `/apple-touch-icon.png`:** the site icon.
 - **`/health`:** a status check.
 
 Abuse guards and access:
